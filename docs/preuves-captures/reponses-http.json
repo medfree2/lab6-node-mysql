@@ -1,0 +1,155 @@
+[
+  {
+    "file": "lab6-01.jpg",
+    "title": "Liste des produits MySQL",
+    "method": "GET",
+    "endpoint": "/api/products",
+    "status": 200,
+    "response": [
+      {
+        "id": 1,
+        "name": "Smartphone",
+        "price": "699.99",
+        "category_id": 1
+      },
+      {
+        "id": 2,
+        "name": "Roman",
+        "price": "14.99",
+        "category_id": 2
+      },
+      {
+        "id": 3,
+        "name": "T-shirt",
+        "price": "19.99",
+        "category_id": 3
+      }
+    ],
+    "captured_at": "2026-12-04T00:34:01.740Z",
+    "commit": "885d5df305e6ad9f9fd439869266792d479ee92e",
+    "environment": "Node.js, Express et MySQL 8.4 sur GitHub Actions, navigateur Chromium"
+  },
+  {
+    "file": "lab6-02.jpg",
+    "title": "Création d’un produit",
+    "method": "POST",
+    "endpoint": "/api/products",
+    "status": 201,
+    "response": {
+      "id": 7,
+      "name": "Casque de capture",
+      "price": "59.99",
+      "category_id": 1
+    },
+    "captured_at": "2026-12-04T00:34:02.830Z",
+    "commit": "885d5df305e6ad9f9fd439869266792d479ee92e",
+    "environment": "Node.js, Express et MySQL 8.4 sur GitHub Actions, navigateur Chromium"
+  },
+  {
+    "file": "lab6-03.jpg",
+    "title": "Modification du produit",
+    "method": "PUT",
+    "endpoint": "/api/products/7",
+    "status": 200,
+    "response": {
+      "id": 7,
+      "name": "Casque de capture",
+      "price": "79.95",
+      "category_id": 1
+    },
+    "captured_at": "2026-12-04T00:34:03.980Z",
+    "commit": "885d5df305e6ad9f9fd439869266792d479ee92e",
+    "environment": "Node.js, Express et MySQL 8.4 sur GitHub Actions, navigateur Chromium"
+  },
+  {
+    "file": "lab6-04.jpg",
+    "title": "Validation des données invalides",
+    "method": "POST",
+    "endpoint": "/api/products",
+    "status": 400,
+    "response": {
+      "errors": [
+        {
+          "type": "field",
+          "value": "",
+          "msg": "Nom : 3 à 150 caractères",
+          "path": "name",
+          "location": "body"
+        },
+        {
+          "type": "field",
+          "value": -1,
+          "msg": "Invalid value",
+          "path": "price",
+          "location": "body"
+        }
+      ]
+    },
+    "captured_at": "2026-12-04T00:34:05.061Z",
+    "commit": "885d5df305e6ad9f9fd439869266792d479ee92e",
+    "environment": "Node.js, Express et MySQL 8.4 sur GitHub Actions, navigateur Chromium"
+  },
+  {
+    "file": "lab6-05.jpg",
+    "title": "Transaction catégorie et produit",
+    "method": "POST",
+    "endpoint": "/api/products/with-category",
+    "status": 201,
+    "response": {
+      "id": 8,
+      "name": "Produit transactionnel de capture",
+      "price": "99.99",
+      "category_id": 9
+    },
+    "captured_at": "2026-12-04T00:34:06.039Z",
+    "commit": "885d5df305e6ad9f9fd439869266792d479ee92e",
+    "environment": "Node.js, Express et MySQL 8.4 sur GitHub Actions, navigateur Chromium"
+  },
+  {
+    "file": "lab6-06.jpg",
+    "title": "Recherche et pagination",
+    "method": "GET",
+    "endpoint": "/api/products/search",
+    "status": 200,
+    "response": {
+      "data": [
+        {
+          "id": 7,
+          "name": "Casque de capture",
+          "price": "79.95",
+          "category_id": 1
+        }
+      ],
+      "total": 1,
+      "limit": 1,
+      "offset": 0
+    },
+    "captured_at": "2026-12-04T00:34:07.227Z",
+    "commit": "885d5df305e6ad9f9fd439869266792d479ee92e",
+    "environment": "Node.js, Express et MySQL 8.4 sur GitHub Actions, navigateur Chromium"
+  },
+  {
+    "file": "lab6-07.jpg",
+    "title": "Suppression d’une catégorie utilisée refusée",
+    "method": "DELETE",
+    "endpoint": "/api/categories/9",
+    "status": 409,
+    "response": {
+      "error": "Cannot delete category with linked products"
+    },
+    "captured_at": "2026-12-04T00:34:08.251Z",
+    "commit": "885d5df305e6ad9f9fd439869266792d479ee92e",
+    "environment": "Node.js, Express et MySQL 8.4 sur GitHub Actions, navigateur Chromium"
+  },
+  {
+    "file": "lab6-08.jpg",
+    "title": "Suppression sans contenu",
+    "method": "DELETE",
+    "endpoint": "/api/products/7",
+    "status": 204,
+    "response": null,
+    "captured_at": "2026-12-04T00:34:09.251Z",
+    "commit": "885d5df305e6ad9f9fd439869266792d479ee92e",
+    "environment": "Node.js, Express et MySQL 8.4 sur GitHub Actions, navigateur Chromium"
+  }
+]

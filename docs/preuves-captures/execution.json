@@ -1,0 +1,39 @@
+{
+  "execution": "https://github.com/medfree2/lab6-node-mysql/actions/runs/47237090770",
+  "commit": "885d5df305e6ad9f9fd439869266792d479ee92e",
+  "environnement": "Node.js 22, MySQL 8.4 et Chromium sous Linux dans GitHub Actions",
+  "captures": [
+    {
+      "fichier": "lab6-01.jpg",
+      "sha256": "3094fa2ad692b204ccd14733e0914babf5b28e7f8c2ff15e5ea321c086bc1f41"
+    },
+    {
+      "fichier": "lab6-02.jpg",
+      "sha256": "4cf7836adb054a1a7bfb3e1dd0ff8a83c82f75ad0cdf6d9b4146be4ebb2fed2e"
+    },
+    {
+      "fichier": "lab6-03.jpg",
+      "sha256": "f4b3fecc0435e532e95f3b4602af12f1a2be38f58e97b8a551aea1d34646f745"
+    },
+    {
+      "fichier": "lab6-04.jpg",
+      "sha256": "0e0becb5e4d3f16dfaef1b39e7901e1c894bb6633c482d70b3ccc242373a377c"
+    },
+    {
+      "fichier": "lab6-05.jpg",
+      "sha256": "f4b2b3229087961aa8a5d55a63312e96e574f549952bc9a8145a0747c83db244"
+    },
+    {
+      "fichier": "lab6-06.jpg",
+      "sha256": "861b71bdf08227625801aa0bc73788842ab76371533ab71f72eb9d783bf313df"
+    },
+    {
+      "fichier": "lab6-07.jpg",
+      "sha256": "3f61038b124699e1871222bc3356c4c803062884a109f44a34a4da6fbfe2b314"
+    },
+    {
+      "fichier": "lab6-08.jpg",
+      "sha256": "cf886c977570bf28f7c652941ecd7921a0d522923c2eb91cebfbe9271bce6baa"
+    }
+  ]
+}

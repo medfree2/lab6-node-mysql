@@ -102,41 +102,47 @@ Scénarios : CRUD, précision DECIMAL, catégorie utilisée, doublon, pagination
 
 Importer `postman/Lab6.postman_collection.json` dans Postman et exécuter dans l’ordre. Les identifiants sont mémorisés automatiquement. La dernière requête conserve une transaction pour inspection ; ses données peuvent ensuite être supprimées via les routes CRUD.
 
-## Captures réelles
+## Captures après exécution
 
-Ces captures proviennent de l’API exécutée et de ses résultats réels, sans génération d’images. Le navigateur et le terminal utilisés pour les captures fonctionnent dans un environnement Linux distant ; **ce ne sont pas des captures Windows**. Les instructions ci-dessus sont adaptées à Windows. Les identifiants affichés dépendent des insertions et tests précédents.
+Huit captures natives prises après exécution des tests et démarrage réel de l’API sur MySQL 8.4. Les codes HTTP sont vérifiés avant chaque prise de vue. Environnement Linux dans GitHub Actions ; ces images ne proviennent pas du poste Windows.
 
-### 1. Documentation Swagger
+[Exécution validée](https://github.com/medfree2/lab6-node-mysql/actions/runs/47237090770) · commit `885d5df305e6ad9f9fd439869266792d479ee92e` · [réponses HTTP](docs/preuves-captures/reponses-http.json) · [tests unitaires](docs/preuves-captures/unitaires.xml) · [tests d’intégration MySQL](docs/preuves-captures/integration.xml).
 
-![Documentation Swagger](lab6-01.jpg)
+Les écrans proviennent de la documentation Swagger existante du projet.
 
-### 2. Lecture des données MySQL — 200
+### Liste des produits MySQL — HTTP 200
 
-![Lecture des données MySQL — 200](lab6-02.jpg)
+![Liste des produits MySQL](docs/captures/lab6-01.jpg)
 
-### 3. Création de produit — 201
+### Création d’un produit — HTTP 201
 
-![Création de produit — 201](lab6-03.jpg)
+![Création d’un produit](docs/captures/lab6-02.jpg)
 
-### 4. Validation refusée — 400
+### Modification du produit — HTTP 200
 
-![Validation refusée — 400](lab6-04.jpg)
+![Modification du produit](docs/captures/lab6-03.jpg)
 
-### 5. Transaction catégorie et produit — 201
+### Validation des données invalides — HTTP 400
 
-![Transaction catégorie et produit — 201](lab6-05.jpg)
+![Validation des données invalides](docs/captures/lab6-04.jpg)
 
-### 6. Recherche filtrée et paginée
+### Transaction catégorie et produit — HTTP 201
 
-![Recherche filtrée et paginée](lab6-06.jpg)
+![Transaction catégorie et produit](docs/captures/lab6-05.jpg)
 
-### 7. Catégorie utilisée protégée — 409
+### Recherche et pagination — HTTP 200
 
-![Catégorie utilisée protégée — 409](lab6-07.jpg)
+![Recherche et pagination](docs/captures/lab6-06.jpg)
 
-### 8. Tests avec MySQL — 8 réussites
+### Suppression d’une catégorie utilisée refusée — HTTP 409
 
-![Tests avec MySQL — 8 réussites](lab6-08.jpg)
+![Suppression d’une catégorie utilisée refusée](docs/captures/lab6-07.jpg)
+
+### Suppression sans contenu — HTTP 204
+
+![Suppression sans contenu](docs/captures/lab6-08.jpg)
+
+Le workflow commenté `.github/workflows/captures.yml` permet de reproduire la vérification. Les [empreintes des images](docs/preuves-captures/execution.json) identifient les fichiers publiés.
 
 ## Compléments au support
 
