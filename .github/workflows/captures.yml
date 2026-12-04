@@ -1,0 +1,66 @@
+name: Captures apres execution MySQL
+on:
+  push:
+    branches: [main]
+    paths: ['preuves/**', '.github/workflows/captures.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  captures:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LAB_NUMBER: '6'
+      PORT: '3006'
+      DB_HOST: 127.0.0.1
+      DB_PORT: '3306'
+      DB_NAME: lab_product
+      DB_USER: lab_demo
+      DB_PASSWORD: mot_de_passe_de_test_jetable
+    services:
+      # Instance de test neuve, accessible uniquement depuis l'interface locale.
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: mot_de_passe_de_test_jetable
+          MYSQL_DATABASE: lab_product
+          MYSQL_USER: lab_demo
+          MYSQL_PASSWORD: mot_de_passe_de_test_jetable
+        ports: ['127.0.0.1:3306:3306']
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -pmot_de_passe_de_test_jetable"
+          --health-interval=5s --health-timeout=5s --health-retries=20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22', cache: npm}
+      - name: Preparer la base et les secrets de demonstration
+        run: |
+          npm ci
+          mkdir -p results
+          node preuves/initialiser.cjs
+          echo "JWT_SECRET=$(openssl rand -hex 48)" >> "$GITHUB_ENV"
+          echo "CAPTURE_PASSWORD=$(openssl rand -hex 24)" >> "$GITHUB_ENV"
+      # Les rapports sont produits par le lanceur natif node:test.
+      - name: Executer les tests unitaires et MySQL reels
+        run: |
+          node --test --test-reporter=junit test/*.test.js > results/unitaires.xml
+          node --test --test-reporter=junit test/integration.cjs > results/integration.xml
+      - name: Demarrer l'API
+        run: |
+          npm start > results/serveur.log 2>&1 &
+          for attempt in $(seq 1 40); do
+            if curl -fsS "http://127.0.0.1:$PORT/" > /dev/null; then break; fi
+            sleep 1
+          done
+      - name: Installer Chromium pour les captures
+        run: |
+          npm install --prefix "$RUNNER_TEMP/navigateur" --no-save --ignore-scripts playwright@1.65.2
+          "$RUNNER_TEMP/navigateur/node_modules/.bin/playwright" install --with-deps chromium
+          echo "NODE_PATH=$RUNNER_TEMP/navigateur/node_modules" >> "$GITHUB_ENV"
+      - name: Verifier les reponses et capturer les interfaces existantes
+        run: node preuves/capture.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: captures-mysql, path: results/}
