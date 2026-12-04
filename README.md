@@ -104,7 +104,7 @@ Importer `postman/Lab6.postman_collection.json` dans Postman et exécuter dans l
 
 ## Captures après exécution
 
-Huit captures natives prises après exécution des tests et démarrage réel de l’API sur MySQL 8.4. Les codes HTTP sont vérifiés avant chaque prise de vue. Environnement Linux dans GitHub Actions ; ces images ne proviennent pas du poste Windows.
+Huit captures natives prises après exécution des tests et démarrage réel de l’API sur MySQL 8.4. Les codes HTTP sont vérifiés avant chaque prise de vue. Environnement Linux dans GitHub Actions.
 
 [Exécution validée](https://github.com/medfree2/lab6-node-mysql/actions/runs/47237090770) · commit `885d5df305e6ad9f9fd439869266792d479ee92e` · [réponses HTTP](docs/preuves-captures/reponses-http.json) · [tests unitaires](docs/preuves-captures/unitaires.xml) · [tests d’intégration MySQL](docs/preuves-captures/integration.xml).
 
